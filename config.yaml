@@ -1,0 +1,43 @@
+# DocSync-MemGuard Configuration
+
+ollama:
+  base_url: "http://localhost:11434"
+  model: "qwen3.5:14b"
+  embedding: "nomic-embed-text"
+
+storage:
+  vector_db: "./.project_memory/index"
+  doc_store: "./.project_memory/docs"
+  code_graph_store: "./.project_memory/code_graph"
+  # Advanced caching and performance settings
+  cache_size: 10000
+  rate_limit: 10
+  max_retries: 3
+  retry_delay: 1.0
+
+memory:
+  hot_threshold: 10
+  cold_retention_days: 30
+
+git:
+  auto_snapshot: true
+  hook_precommit: true
+  snapshot_on_import: true
+
+guard:
+  auto_check_on_commit: true
+  score_threshold: 80
+  auto_fix: false
+
+# Performance monitoring
+monitoring:
+  enabled: true
+  log_level: "INFO"
+  track_timing: true
+  track_metrics: true
+
+# MCP Protocol settings
+mcp:
+  enabled: true
+  server_name: "docsync-memguard"
+  server_version: "0.1.0"

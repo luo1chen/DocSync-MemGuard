@@ -1,0 +1,69 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "docsync-memguard"
+version = "0.1.0"
+description = "Code-Document Linked Memory Guard System - Bridging source code and documentation with bidirectional sync, intelligent retrieval, and AI self-optimization"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "DocGuard-AI", email = "docguard@example.com"}
+]
+keywords = ["documentation", "code-graph", "memory", "vector-db", "ollama", "lancedb", "docguard"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+dependencies = [
+    "lancedb>=0.10.0",
+    "pyyaml>=6.0",
+    "click>=8.1.0",
+    "rich>=13.0.0",
+    "tqdm>=4.66.0",
+    "httpx>=0.27.0",
+    "gitpython>=3.1.40",
+    "markitdown>=0.1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.21.0",
+    "ruff>=0.1.0",
+    "mypy>=1.7.0",
+]
+
+[project.scripts]
+docsync = "docsync_memguard.cli.docsync-cli:main"
+
+[project.urls]
+Homepage = "https://github.com/DocGuard-AI/DocSync-MemGuard"
+Repository = "https://github.com/DocGuard-AI/DocSync-MemGuard.git"
+Issues = "https://github.com/DocGuard-AI/DocSync-MemGuard/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["docsync_memguard*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "C4"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true

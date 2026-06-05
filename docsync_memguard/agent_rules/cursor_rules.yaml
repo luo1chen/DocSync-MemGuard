@@ -1,0 +1,52 @@
+# DocSync-MemGuard Cursor Rules Configuration
+# Place this file in the .cursor/rules directory
+
+name: "DocSync-MemGuard"
+description: "Code-Document Linked Memory Guard System"
+version: "0.1.0"
+
+commands:
+  - name: "ds-import"
+    description: "Dual-source knowledge base import"
+    arguments:
+      - name: "project_path"
+        description: "Project path"
+        required: false
+        default: "."
+      - name: "--exclude"
+        description: "Excluded directories (comma-separated)"
+        required: false
+    action: "docsync import {project_path} {exclude}"
+
+  - name: "ds-query"
+    description: "Cross-document & code joint intelligent retrieval"
+    arguments:
+      - name: "question"
+        description: "Query question"
+        required: true
+      - name: "project_path"
+        description: "Project path"
+        required: false
+        default: "."
+    action: "docsync query {project_path} \"{question}\""
+
+  - name: "ds-guard"
+    description: "Code-document consistency guard"
+    arguments:
+      - name: "project_path"
+        description: "Project path"
+        required: false
+        default: "."
+      - name: "--check-commits"
+        description: "Git commit range to check"
+        required: false
+    action: "docsync guard {project_path} {check-commits}"
+
+  - name: "ds-evolve"
+    description: "Knowledge base self-evolution"
+    arguments:
+      - name: "project_path"
+        description: "Project path"
+        required: false
+        default: "."
+    action: "docsync evolve {project_path}"

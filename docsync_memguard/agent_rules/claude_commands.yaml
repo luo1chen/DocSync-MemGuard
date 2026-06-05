@@ -1,0 +1,46 @@
+# DocSync-MemGuard Claude Code Commands Configuration
+# Place this file in the .claude/commands directory
+
+name: "DocSync-MemGuard"
+description: "Code-Document Linked Memory Guard System"
+
+commands:
+  - name: "ds-import"
+    description: "Dual-source knowledge base import"
+    usage: |
+      /ds-import [project_path]
+
+      Examples:
+        /ds-import ./myproject
+        /ds-import
+    script: "docsync import {0:-.}"
+
+  - name: "ds-query"
+    description: "Cross-document & code joint intelligent retrieval"
+    usage: |
+      /ds-query <question> [project_path]
+
+      Examples:
+        /ds-query Find user login API documentation and code
+        /ds-query Find order processing logic
+    script: "docsync query {1:-.} \"{0}\""
+
+  - name: "ds-guard"
+    description: "Code-document consistency guard"
+    usage: |
+      /ds-guard [project_path]
+
+      Examples:
+        /ds-guard
+        /ds-guard ./myproject
+    script: "docsync guard {0:-.}"
+
+  - name: "ds-evolve"
+    description: "Knowledge base self-evolution"
+    usage: |
+      /ds-evolve [project_path]
+
+      Examples:
+        /ds-evolve
+        /ds-evolve ./myproject
+    script: "docsync evolve {0:-.}"
